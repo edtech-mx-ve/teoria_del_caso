@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Derecho Procesal Penal | Comparación académica sobre la teoría del caso</title>
+
+  <style>
+    :root {
+      --azul-950: #06172c;
+      --azul-900: #0b1f3a;
+      --azul-800: #12345a;
+      --vino-700: #6d1f2f;
+      --dorado-600: #c8a24a;
+      --dorado-300: #ead79a;
+      --gris-50: #f7f8fa;
+      --gris-100: #eef1f5;
+      --gris-200: #d9dee7;
+      --gris-600: #4b5563;
+      --gris-800: #1f2937;
+      --blanco: #ffffff;
+      --sombra: 0 14px 34px rgba(6, 23, 44, 0.16);
+      --radio-xl: 22px;
+      --radio-lg: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gris-800);
+      background:
+        radial-gradient(circle at top left, rgba(200, 162, 74, 0.16), transparent 32rem),
+        linear-gradient(180deg, var(--gris-100), var(--blanco) 38%, var(--gris-50));
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    p,
+    li,
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0 0 0.8rem;
+      color: var(--gris-600);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--gris-600);
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+    }
+
+    strong {
+      color: var(--azul-950);
+    }
+
+    header {
+      position: relative;
+      padding: clamp(2rem, 6vw, 3rem) 1rem clamp(3.6rem, 8vw, 5.4rem);
+      text-align: center;
+      color: var(--blanco);
+      background:
+        linear-gradient(135deg, rgba(6, 23, 44, 0.99), rgba(18, 52, 90, 0.97)),
+        radial-gradient(circle at 80% 8%, rgba(200, 162, 74, 0.35), transparent 28rem);
+      border-bottom: 8px solid var(--dorado-600);
+      isolation: isolate;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(234, 215, 154, 0.35);
+      z-index: -1;
+    }
+
+    header::before {
+      width: 15rem;
+      height: 15rem;
+      top: -7rem;
+      left: -6rem;
+    }
+
+    header::after {
+      width: 18rem;
+      height: 18rem;
+      right: -8rem;
+      bottom: -10rem;
+    }
+
+    .header-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .editorial-brand {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(234, 215, 154, 0.48);
+      border-radius: 999px;
+      color: var(--dorado-300);
+      font-size: clamp(0.8rem, 2vw, 0.95rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .analysis-label {
+      margin: 0 auto 1.2rem;
+      text-align: center;
+      color: #f4f6f8;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      letter-spacing: 0.1em;
+      font-variant: small-caps;
+    }
+
+    .main-title {
+      margin: 0 auto;
+      max-width: 980px;
+      font-size: clamp(2.15rem, 7vw, 5rem);
+      line-height: 1.04;
+      font-weight: 700;
+      color: var(--blanco);
+      text-wrap: balance;
+    }
+
+    .main-title span {
+      display: block;
+      margin-top: 0.65rem;
+      color: var(--dorado-300);
+      font-size: clamp(1.05rem, 3.2vw, 1.9rem);
+      line-height: 1.25;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    main {
+      width: min(92%, var(--max));
+      margin: -2.3rem auto 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      margin-bottom: 1.4rem;
+    }
+
+    .intro,
+    .card,
+    .sources {
+      border-radius: var(--radio-xl);
+      box-shadow: var(--sombra);
+    }
+
+    .intro {
+      padding: clamp(1.15rem, 3vw, 1.8rem);
+      background: var(--blanco);
+      border-left: 7px solid var(--dorado-600);
+    }
+
+    .intro h2 {
+      margin: 0 0 0.7rem;
+      color: var(--azul-950);
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      line-height: 1.25;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      min-width: 0;
+      position: relative;
+      padding: clamp(1.05rem, 3vw, 1.45rem);
+      background: var(--blanco);
+      border: 1px solid rgba(217, 222, 231, 0.92);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--azul-950), var(--dorado-600));
+    }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.85rem;
+      color: var(--azul-950);
+      font-size: clamp(1.18rem, 3vw, 1.45rem);
+      line-height: 1.25;
+    }
+
+    .card h3 {
+      margin: 0 0 0.55rem;
+      color: var(--azul-800);
+      font-size: clamp(1.02rem, 2.6vw, 1.15rem);
+      line-height: 1.25;
+    }
+
+    .icon {
+      flex: 0 0 auto;
+      display: inline-flex;
+      width: 2.2rem;
+      height: 2.2rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(200, 162, 74, 0.17);
+      color: var(--vino-700);
+      font-size: 1rem;
+    }
+
+    .subgrid,
+    .norm-grid,
+    .institution-grid,
+    .argument-grid,
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+    }
+
+    .mini-card,
+    .norm,
+    .institution,
+    .argument,
+    .effect {
+      min-width: 0;
+      border-radius: var(--radio-lg);
+      padding: 1rem;
+      border: 1px solid var(--gris-200);
+      background: #f9fafc;
+    }
+
+    .mini-card h3 {
+      color: var(--vino-700);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--gris-200);
+      margin-bottom: 0.7rem;
+    }
+
+    .norm {
+      border-left: 5px solid var(--dorado-600);
+    }
+
+    .norm strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .institution {
+      background: linear-gradient(180deg, var(--blanco), #f8fafc);
+    }
+
+    .favor {
+      background: #eef7f1;
+      border-color: #bad8c3;
+    }
+
+    .contra {
+      background: #fbf0f1;
+      border-color: #e4bdc4;
+    }
+
+    .peso {
+      background: #fff8e6;
+      border-color: #e6d29b;
+    }
+
+    .chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .chain span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.75rem;
+      border-radius: 999px;
+      background: var(--azul-950);
+      color: var(--blanco);
+      font-size: 0.88rem;
+      line-height: 1.2;
+    }
+
+    .result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radio-lg);
+      color: var(--blanco);
+      background: linear-gradient(135deg, var(--azul-950), var(--vino-700));
+    }
+
+    .result p {
+      color: var(--blanco);
+      margin: 0;
+    }
+
+    .effect {
+      border-top: 5px solid var(--vino-700);
+    }
+
+    .sources {
+      padding: clamp(1.15rem, 3vw, 1.7rem);
+      color: var(--blanco);
+      background: var(--azul-950);
+      border-top: 7px solid var(--dorado-600);
+    }
+
+    .sources h2 {
+      margin: 0 0 1rem;
+      color: var(--dorado-300);
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+    }
+
+    .sources h3 {
+      margin: 1rem 0 0.45rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--blanco);
+      font-size: 1.05rem;
+    }
+
+    .sources p {
+      color: #edf2f7;
+    }
+
+    .apa {
+      padding-left: 1.7rem;
+      text-indent: -1.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      padding: 1.35rem 1rem 1.8rem;
+      text-align: center;
+      color: var(--azul-950);
+      background: var(--blanco);
+      border-top: 1px solid var(--gris-200);
+      font-weight: 700;
+      font-size: clamp(0.88rem, 2.5vw, 1rem);
+    }
+
+    @media (min-width: 760px) {
+      main {
+        width: min(94%, var(--max));
+      }
+
+      .main-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .main-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .span-12 {
+        grid-column: span 12;
+      }
+
+      .span-6 {
+        grid-column: span 6;
+      }
+
+      .span-12.full {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 430px) {
+      main {
+        width: 94%;
+        margin-top: -1.7rem;
+      }
+
+      .editorial-brand {
+        border-radius: 14px;
+        letter-spacing: 0.12em;
+      }
+
+      .main-title {
+        font-size: clamp(2rem, 12vw, 3rem);
+      }
+
+      .card h2 {
+        align-items: flex-start;
+      }
+
+      .icon {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .chain span {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .apa {
+        padding-left: 1.1rem;
+        text-indent: -1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="editorial-brand">TABULA PICTA IURIS</div>
+      <p class="analysis-label">Análisis Jurídico</p>
+
+      <h1 class="main-title">
+        Derecho Procesal Penal
+        <span>Comparación académica sobre la teoría del caso</span>
+      </h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="titulo-general">
+      <h2 id="titulo-general">
+        Teoría del caso: investigación, argumentación, debido proceso y decisión judicial
+      </h2>
+      <p>
+        Esta infografía compara dos aproximaciones académicas sobre la teoría del caso:
+        una visión crítica que la ubica como método de investigación y no solo como técnica de juicio,
+        y una visión garantista que la comprende como metodología argumentativa vinculada al debido proceso penal.
+      </p>
+    </section>
+
+    <section class="main-grid" aria-label="Contenido principal de la infografía">
+
+      <article class="card span-6">
+        <h2><span class="icon">§</span>1. Problema jurídico</h2>
+        <p>
+          La controversia consiste en determinar si la teoría del caso debe entenderse como
+          <strong>técnica de litigación</strong>, <strong>hipótesis de investigación</strong>,
+          <strong>metodología argumentativa</strong> o <strong>formalidad del debido proceso penal</strong>.
+        </p>
+        <p>
+          Jurídicamente debe resolverse si su función se agota en el juicio oral o si opera
+          de manera transversal desde la investigación, la imputación, la acusación,
+          el debate probatorio y la sentencia.
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2><span class="icon">⚖</span>2. Hechos relevantes</h2>
+        <ul>
+          <li><strong>Sujetos:</strong> Ministerio Público, defensa, imputado, víctima u ofendido, policía de investigación y órgano jurisdiccional.</li>
+          <li><strong>Conducta procesal:</strong> construcción, exposición, contradicción y comprobación de una hipótesis penal.</li>
+          <li><strong>Contexto:</strong> proceso penal acusatorio mexicano posterior a la reforma constitucional de 2008.</li>
+          <li><strong>Afectación principal:</strong> riesgo de reducir la teoría del caso a retórica de juicio, debilitando investigación, defensa y contradicción.</li>
+        </ul>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">⚑</span>Comparación doctrinal de los autores</h2>
+
+        <div class="subgrid">
+          <div class="mini-card">
+            <h3>El concepto de teoría del caso · Hidalgo Murillo</h3>
+            <p>
+              Advierte que la teoría del caso ha sido confundida con técnicas de litigio oral,
+              alegato de apertura o estrategia exclusiva de juicio. Su planteamiento central
+              es que debe ubicarse desde la investigación penal, como hipótesis que orienta
+              la actuación policial y ministerial.
+            </p>
+          </div>
+
+          <div class="mini-card">
+            <h3>Formalidades del debido proceso penal · Nares, Medel y Olmos</h3>
+            <p>
+              Sostienen que la teoría del caso es una metodología para construir argumentos jurídicos
+              ante el juzgador. La vinculan con el debido proceso, la defensa adecuada,
+              la contradicción, la igualdad procesal y las formalidades del procedimiento.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">☷</span>3. Normas o fundamentos aplicables</h2>
+
+        <div class="norm-grid">
+          <div class="norm">
+            <strong>Artículo 14 constitucional</strong>
+            Fundamenta la garantía de audiencia y las formalidades esenciales del procedimiento.
+            Sirve para ubicar la teoría del caso dentro del debido proceso.
+          </div>
+
+          <div class="norm">
+            <strong>Artículo 20 constitucional</strong>
+            Estructura el proceso penal acusatorio y oral; reconoce principios como publicidad,
+            contradicción, concentración, continuidad e inmediación.
+          </div>
+
+          <div class="norm">
+            <strong>Artículo 16 constitucional</strong>
+            Vincula actos de molestia, datos de prueba, investigación e imputación con exigencias
+            de fundamentación y motivación.
+          </div>
+
+          <div class="norm">
+            <strong>Artículo 19 constitucional</strong>
+            Relaciona hechos, datos de prueba, vinculación a proceso y delimitación del hecho
+            objeto del procedimiento.
+          </div>
+
+          <div class="norm">
+            <strong>Artículo 21 constitucional</strong>
+            Reconoce la función del Ministerio Público y la policía en la investigación de los delitos,
+            bajo conducción y mando ministerial.
+          </div>
+
+          <div class="norm">
+            <strong>CNPP, artículo 348</strong>
+            Ubica el juicio como etapa de decisión sobre cuestiones esenciales del proceso penal,
+            sobre la base de la acusación.
+          </div>
+
+          <div class="norm">
+            <strong>Jurisprudencia P./J. 47/95</strong>
+            Identifica las formalidades esenciales del procedimiento:
+            notificación, prueba, alegatos y resolución.
+          </div>
+
+          <div class="norm">
+            <strong>Principios procesales</strong>
+            Contradicción, igualdad procesal, defensa adecuada, presunción de inocencia,
+            inmediación y valoración racional de la prueba.
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">◈</span>4. Instituciones jurídicas involucradas</h2>
+
+        <div class="institution-grid">
+          <div class="institution">
+            <h3>Teoría del caso</h3>
+            <p>
+              <strong>Naturaleza:</strong> metodología jurídico-procesal.<br>
+              <strong>Función:</strong> conectar hechos, derecho y prueba.<br>
+              <strong>Efecto:</strong> ordena investigación, debate y decisión.
+            </p>
+          </div>
+
+          <div class="institution">
+            <h3>Debido proceso penal</h3>
+            <p>
+              <strong>Naturaleza:</strong> garantía constitucional.<br>
+              <strong>Requisito:</strong> formalidades esenciales.<br>
+              <strong>Remedio:</strong> control judicial de actuaciones defectuosas.
+            </p>
+          </div>
+
+          <div class="institution">
+            <h3>Defensa adecuada</h3>
+            <p>
+              <strong>Sujetos:</strong> imputado y defensor.<br>
+              <strong>Requisito:</strong> conocer y controvertir la imputación.<br>
+              <strong>Efecto:</strong> equilibrio frente a la acusación.
+            </p>
+          </div>
+
+          <div class="institution">
+            <h3>Contradicción</h3>
+            <p>
+              <strong>Naturaleza:</strong> principio rector.<br>
+              <strong>Objeto:</strong> confrontar hipótesis, argumentos y pruebas.<br>
+              <strong>Efecto:</strong> debate racional ante el juez.
+            </p>
+          </div>
+
+          <div class="institution">
+            <h3>Actividad probatoria</h3>
+            <p>
+              <strong>Requisito:</strong> datos y medios de prueba vinculados a hechos.<br>
+              <strong>Efecto:</strong> comprobación o refutación de la hipótesis penal.
+            </p>
+          </div>
+
+          <div class="institution">
+            <h3>Sentencia penal</h3>
+            <p>
+              <strong>Naturaleza:</strong> decisión jurisdiccional.<br>
+              <strong>Función:</strong> valorar hechos, normas y pruebas.<br>
+              <strong>Efecto:</strong> condena, absolución o consecuencias accesorias.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">⚔</span>5. Argumentos principales</h2>
+
+        <div class="argument-grid">
+          <div class="argument favor">
+            <h3>Argumento a favor</h3>
+            <p>
+              La teoría del caso fortalece el proceso penal acusatorio porque permite que las partes
+              ordenen sus hechos, fundamentos jurídicos y pruebas en una hipótesis coherente,
+              sometida a contradicción y control judicial.
+            </p>
+          </div>
+
+          <div class="argument contra">
+            <h3>Argumento en contra</h3>
+            <p>
+              Existe riesgo de confundirla con una técnica retórica de juicio oral o con un alegato de apertura.
+              Esa reducción empobrece su función investigativa, probatoria y garantista.
+            </p>
+          </div>
+
+          <div class="argument peso">
+            <h3>Argumento de mayor peso jurídico</h3>
+            <p>
+              La teoría del caso debe entenderse como una metodología transversal:
+              nace como hipótesis en la investigación, se depura procesalmente,
+              se expone en juicio y se valora en la sentencia.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">⌬</span>6. Análisis jurídico</h2>
+
+        <p>
+          La teoría del caso permite transformar un hecho posiblemente delictivo en una hipótesis penal
+          jurídicamente discutible. Su valor está en relacionar el conflicto social con las normas
+          constitucionales y procesales, las instituciones del proceso penal acusatorio,
+          los sujetos que intervienen, los requisitos de validez, los efectos de la prueba,
+          el conflicto entre acusación y defensa, el remedio procesal aplicable y la conclusión judicial.
+        </p>
+
+        <div class="chain" aria-label="Cadena de análisis jurídico">
+          <span>Hecho</span>
+          <span>Norma</span>
+          <span>Institución jurídica</span>
+          <span>Sujetos</span>
+          <span>Requisitos</span>
+          <span>Efectos</span>
+          <span>Conflicto</span>
+          <span>Remedio jurídico</span>
+          <span>Conclusión</span>
+        </div>
+
+        <div class="result">
+          <p>
+            La teoría del caso no debe aislarse como técnica de litigación. Su función jurídica consiste en
+            articular investigación, imputación, acusación, defensa, prueba, contradicción y decisión judicial
+            bajo parámetros de debido proceso.
+          </p>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2><span class="icon">✓</span>7. Conclusión</h2>
+        <p>
+          La solución jurídica más razonable es reconocer la teoría del caso como
+          <strong>metodología jurídico-procesal de investigación, argumentación y prueba</strong>.
+        </p>
+        <p>
+          Esta conclusión prevalece porque integra ambas posturas: la crítica metodológica de Hidalgo Murillo
+          y la lectura garantista de Nares, Medel y Olmos. Así, la teoría del caso no se reduce al juicio oral,
+          pero tampoco pierde su función en el debate, la contradicción y la sentencia.
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2><span class="icon">⚖</span>8. Efectos o consecuencias jurídicas</h2>
+
+        <div class="effect-grid">
+          <div class="effect">
+            <h3>Procesales</h3>
+            <p>Ordena investigación, imputación, acusación, defensa y debate oral.</p>
+          </div>
+
+          <div class="effect">
+            <h3>Constitucionales</h3>
+            <p>Materializa debido proceso, defensa adecuada, contradicción e igualdad.</p>
+          </div>
+
+          <div class="effect">
+            <h3>Probatorios</h3>
+            <p>Exige correspondencia entre hechos afirmados y datos o medios de prueba.</p>
+          </div>
+
+          <div class="effect">
+            <h3>Decisorios</h3>
+            <p>Facilita que el juez valore racionalmente las hipótesis en conflicto.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12 full">
+        <h2><span class="icon">☑</span>Síntesis comparativa final</h2>
+        <p>
+          La teoría del caso es una estructura de pensamiento jurídico que permite investigar,
+          argumentar, probar y decidir. Su comprensión adecuada evita dos errores:
+          convertirla en simple oratoria de juicio o elevarla sin matices a derecho autónomo.
+        </p>
+        <p>
+          Su mejor ubicación es transversal:
+          <strong>investigación como hipótesis</strong>,
+          <strong>proceso como formalidad</strong>,
+          <strong>juicio como exposición contradictoria</strong>
+          y <strong>sentencia como valoración racional</strong>.
+        </p>
+      </article>
+    </section>
+
+    <section class="sources" aria-labelledby="fuentes-titulo">
+      <h2 id="fuentes-titulo">Fuentes bibliográficas y normativas</h2>
+
+      <h3>Fuentes bibliográficas</h3>
+
+      <p class="apa">
+        Hidalgo Murillo, J. D. (s. f.). <em>Hacia una teoría del caso mexicana</em>.
+        Instituto de Investigaciones Jurídicas, Universidad Nacional Autónoma de México.
+      </p>
+
+      <p class="apa">
+        Nares Hernández, J. J., Medel Infante, Á., &amp; Olmos Peña, S. (2020).
+        <em>Formalidades del debido proceso penal: La teoría del caso</em>.
+        <em>UACJ. Revista Especializada en Investigación Jurídica, 4</em>(7), 18-45.
+        http://dx.doi.org/10.20983/reij.2020.2.1
+      </p>
+
+      <h3>Fuentes normativas</h3>
+
+      <p class="apa">
+        Constitución Política de los Estados Unidos Mexicanos, arts. 14, 16, 19, 20 y 21.
+      </p>
+
+      <p class="apa">
+        Código Nacional de Procedimientos Penales, art. 348.
+      </p>
+
+      <h3>Fuentes jurisprudenciales citadas por la doctrina analizada</h3>
+
+      <p class="apa">
+        Suprema Corte de Justicia de la Nación. Tesis P./J. 47/95.
+        <em>Formalidades esenciales del procedimiento. Son las que garantizan una adecuada y oportuna defensa previa al acto privativo</em>.
+        Semanario Judicial de la Federación y su Gaceta, Novena Época, t. II, diciembre de 1995, p. 133.
+      </p>
+
+      <p class="apa">
+        Tesis I.4o.C.48 K. Semanario Judicial de la Federación y su Gaceta,
+        Novena Época, t. XXXI, enero de 2010, p. 2123.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © Analizado por Antonio Nicolás Toro González - CDMX - México
+  </footer>
+</body>
+</html>
